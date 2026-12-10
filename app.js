@@ -299,7 +299,7 @@
   const step = d => { let i = d > 0 ? Math.floor(tTarget) + 1 : Math.ceil(tTarget) - 1; while (STOPS[i] && STOPS[i].opt) i += d; go(i); };
 
   const prog = document.getElementById("prog"), toprail = document.getElementById("toprail"), whereEl = document.getElementById("where");
-  prog.innerHTML = SECS.map((s, i) => `<button data-go="${i + 1}">${s}</button>`).join("");
+  prog.innerHTML = SECS.map((s, i) => `<button data-go="${i + 1}"><span class="pn">${s.slice(0, s.indexOf(" "))}</span> ${s.slice(s.indexOf(" ") + 1)}</button>`).join("");
   const hexrail = document.getElementById("hexrail");
   if (hexrail) { hexrail.innerHTML = STOPS.map((s, j) => `<i data-j="${j}" title="${j + 1} · ${esc(s.n)}"></i>`).join(""); hexrail.addEventListener("click", e => { const h = e.target.closest("i[data-j]"); if (h) go(+h.dataset.j); }); }
   let prevCard = null;
