@@ -319,6 +319,7 @@
   document.getElementById("nb").onclick = () => notesEl.classList.toggle("on");
   function setState(i) {
     const st = STOPS[i]; cur = i;
+    document.body.classList.toggle("oncover", i === 0);
     world.classList.toggle("dim", !!st.card && !!st.sec);
     world.classList.toggle("hlm", !!st.sec);
     titleEl.classList.toggle("mapon", !!st.mapStop);
