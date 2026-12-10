@@ -275,7 +275,7 @@
     STOPS.push({ n: `Brief · ${SECS[s - 1]}`, r: pad(partR(s), 140), p: s, sec: s });
     if (s === 2) STOPS.push({ n: "Transition · the city", r: mapR, mapStop: 1, tr: 1 });
     secCards(s).forEach(c => { const n = +c.dataset.steps || 0, base = { n: c.querySelector("h2").textContent, r: pad(cardRect(c), 30 * +c.dataset.scale), card: c, sec: s, opt: !!c.dataset.opt };
-      if (!n) STOPS.push(base); else for (let k = 0; k < n; k++) STOPS.push({ ...base, n: `${base.n} · ${k + 1}/${n} ${ISTEPS[k][0]}`, step: k }); });
+      const rv = +c.dataset.reveal || 0; if (rv) { for (let k = 0; k < rv; k++) STOPS.push({ ...base, n: `${base.n} · ${k + 1}/${rv}`, rv: k }); } else if (!n) STOPS.push(base); else for (let k = 0; k < n; k++) STOPS.push({ ...base, n: `${base.n} · ${k + 1}/${n} ${ISTEPS[k][0]}`, step: k }); });
   });
   STOPS.push({ n: "Overview", r: all, ov: 1 });
   STOPS.push({ n: "The map", r: pad(cardRect(heroC), 30), card: heroC });
@@ -330,6 +330,7 @@
     cards.forEach(c => { c.classList.toggle("sec-on", +c.dataset.sec === st.sec); c.classList.toggle("cur", c === st.card); });
     const sameCard = prevCard === st.card; prevCard = st.card;
     if (st.card && !sameCard) { st.card.classList.remove("in"); setTimeout(() => st.card.classList.add("in"), 250); }
+    document.querySelectorAll(".card[data-reveal]").forEach(c => { if (c === st.card && st.rv != null) c.dataset.rv = st.rv; else delete c.dataset.rv; });
     if (st.step != null) indexStep(st.step);
     if (st.card !== aw.closest(".card")) atlasOff();
     [...prog.children].forEach((b, j) => b.classList.toggle("on", j + 1 === st.sec));
