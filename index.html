@@ -781,6 +781,8 @@ html,body{background-color:#F5F2EA!important;background-image:linear-gradient(rg
 #c-simulation[data-rv] .a2z .col>svg.qsvg{display:block;width:calc(100% - 100px);height:auto;margin:0 50px 100px}
 #c-closing .a2clo{justify-content:center;align-items:center;gap:60px}#c-closing .a2clo p{text-align:center}
 /* observation: no entrance slide-in (it made the shed image pop from behind) */#c-photos .bd>*,#c-photos:not(.in) .bd>*{opacity:1!important;transform:none!important;transition:none!important}#c-photos .bd>.row>.grp:first-child,#c-photos .bd>.row>.grp:first-child *{transition:none!important}
+/* observation: captions for the food-truck and 125th Street photos only */#c-photos .ph{height:440px!important}#c-photos .row .row>.grp:nth-child(2)>.cap,#c-photos .row .row>.grp:nth-child(2)>.cap{display:block!important}#c-photos .bd>.row>.grp:nth-child(2) .row>.grp:nth-child(2)>.cap,#c-photos .bd>.row>.grp:nth-child(3) .row>.grp:nth-child(2)>.cap{display:block!important;margin-top:12px!important;font-size:18px;line-height:1.3;color:#1F3550}#c-photos .cap b{color:#C46682;margin-right:6px}
+#c-photos .cap{display:block!important;margin-top:12px!important;font-size:21px;line-height:1.3;color:#8b94a6;font-weight:400}#c-photos .cap b{color:#c9a9b3;margin-right:6px}#c-photos .cap.strong{color:#1F3550;font-weight:800;font-size:23px}#c-photos .cap.strong b{color:#C46682}
 </style>
 </head>
 <body>
@@ -824,14 +826,14 @@ html,body{background-color:#F5F2EA!important;background-image:linear-gradient(rg
       <div class="grp" style="flex:1.15"><div class="k">Sidewalk shed</div><button class="ph" style="height:calc(380*var(--u));border:4px solid var(--m)" data-full="img/shed_8729.jpg"><img src="img/ht_shed_8729.jpg" alt="Sidewalk shed along a tower block, highlighted"></button></div>
       <div class="grp" style="flex:3"><div class="k">Midtown</div>
         <div class="row">
-          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b1.jpg"><img src="img/ht_b1.jpg" alt="Designed plaza seating, mostly empty"></button><div class="cap"><b>1.</b>Designed plaza seating, mostly empty</div></div>
-          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b2.jpg"><img src="img/ht_b2.jpg" alt="Workers on the ledge by the food truck"></button><div class="cap"><b>2.</b>Workers take the ledge by the food truck instead of POPS adjacent to it</div></div>
-          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b3.jpg"><img src="img/ht_b3.jpg" alt="No smoking sign at a POPS"></button><div class="cap"><b>3.</b>No smoking sign, POPS, next to food truck</div></div>
+          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b1.jpg"><img src="img/ht_b1.jpg" alt="Designed plaza seating, mostly empty"></button><div class="cap"><b>1.</b>Plaza seating, mostly empty</div></div>
+          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b2.jpg"><img src="img/ht_b2.jpg" alt="Workers on the ledge by the food truck"></button><div class="cap strong"><b>2.</b>Workers take the ledge by the food truck instead of POPS adjacent to it</div></div>
+          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b3.jpg"><img src="img/ht_b3.jpg" alt="No smoking sign at a POPS"></button><div class="cap"><b>3.</b>No-smoking sign at a POPS</div></div>
         </div></div>
       <div class="grp" style="flex:2"><div class="k">Central Harlem</div>
         <div class="row">
-          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b4.jpg"><img src="img/ht_b4.jpg" alt="Signage in a Harlem private park"></button><div class="cap"><b>4.</b>Signage in a Harlem Private Park</div></div>
-          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b5.jpg"><img src="img/ht_b5.jpg" alt="125th Street vendors"></button><div class="cap"><b>5.</b>125th Street as an informal space for selling and lingering.</div></div>
+          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b4.jpg"><img src="img/ht_b4.jpg" alt="Signage in a Harlem private park"></button><div class="cap"><b>4.</b>Harlem private park sign</div></div>
+          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b5.jpg"><img src="img/ht_b5.jpg" alt="125th Street vendors"></button><div class="cap strong"><b>5.</b>125th Street as an informal space for selling and lingering.</div></div>
         </div></div>
     </div>
   <p class="lede2"><b class="mr">These infrastructures are not distributed equally.</b></p>
@@ -1291,6 +1293,7 @@ html,body{background-color:#F5F2EA!important;background-image:linear-gradient(rg
 <path d="M1170 120H1200V400H1170M1200 260H1240" stroke="#C46682" stroke-width="4" fill="none"/>
 <rect x="1240" y="206" width="420" height="108" rx="54" fill="#7E3A55"/>
 <text x="1450" y="250" text-anchor="middle" font-size="26" font-weight="700" fill="#F5F2EA">host a kit →</text><text x="1450" y="286" text-anchor="middle" font-size="26" font-weight="700" fill="#F5F2EA">reduced renewal surcharge</text>
+<g fill="none" stroke="#7E3A55" stroke-width="3" stroke-dasharray="10 9" opacity=".55"><ellipse cx="470" cy="260" rx="168" ry="122"/><rect x="760" y="34" width="160" height="452" rx="80"/></g><g font-size="22" fill="#7E3A55" opacity=".85"><text x="470" y="112" text-anchor="middle">Linger Index: who qualifies</text><text x="840" y="22" text-anchor="middle">observation matrix: what is in the kit</text></g>
 <path d="M470 350V500" stroke="#1F3550" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round" fill="none"/>
 <circle cx="470" cy="566" r="66" fill="none" stroke="#1F3550" stroke-width="4"/><text x="470" y="576" text-anchor="middle" font-size="30" fill="#1F3550">no</text>
 <text x="470" y="672" text-anchor="middle" font-size="24" fill="#4E5D73">not in TOPS</text>
