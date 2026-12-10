@@ -750,6 +750,8 @@ html,body{background-color:#F5F2EA!important;background-image:linear-gradient(rg
 /* riso progress dots */.hexrail::before{background:none!important;border-top:2px dotted rgba(31,53,80,.35);height:0!important;margin-top:-1px!important}.hexrail i{width:10px!important;height:10px!important;border-radius:50%!important;background:transparent!important;box-shadow:inset 0 0 0 1.5px #5F7FA6;clip-path:none!important}.hexrail i.past{background:#C46682!important;box-shadow:none}.hexrail i.cur{width:18px!important;height:18px!important;background:#5F7FA6!important;box-shadow:3px -2px 0 0 rgba(196,102,130,.75)!important;transform:none!important}.hexrail i:hover{transform:scale(1.3)!important}
 
 .hexrail i{box-shadow:none!important;background:rgba(95,127,166,.35)!important}.hexrail i.past{background:#C46682!important}.hexrail i.cur{background:#5F7FA6!important;box-shadow:3px -2px 0 0 rgba(196,102,130,.75)!important}
+
+/* halftone progress strip */.hexrail{height:18px!important}.hexrail::before{border:0!important;height:14px!important;margin-top:-7px!important;opacity:1!important;background:radial-gradient(circle,#C46682 46%,transparent 52%) 0 0/9px 9px!important;-webkit-mask:linear-gradient(90deg,#000 0,#000 var(--prog,0%),rgba(0,0,0,.35) calc(var(--prog,0%) + 3%),rgba(0,0,0,.12) calc(var(--prog,0%) + 20%),rgba(0,0,0,.06) 100%);mask:linear-gradient(90deg,#000 0,#000 var(--prog,0%),rgba(0,0,0,.35) calc(var(--prog,0%) + 3%),rgba(0,0,0,.12) calc(var(--prog,0%) + 20%),rgba(0,0,0,.06) 100%)}.hexrail i,.hexrail i.past,.hexrail i.cur{background:transparent!important;box-shadow:none!important;width:18px!important;height:18px!important}
 </style>
 </head>
 <body>
