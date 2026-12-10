@@ -160,7 +160,7 @@
     if (maps.idxmap) maps.idxmap.step(k);
   }
   spanel.addEventListener("click", e => { const el = e.target.closest(".e"); if (!el || !maps.idxmap) return; maps.idxmap.select(maps.idxmap.D.findIndex(dd => dd.n === el.dataset.n)); });
-  const getSvg = k => svgs[k] = svgs[k] || fetch(DIST[k].svg).then(r => r.text());
+  const getSvg = k => svgs[k] = svgs[k] || (window.MAPSVG && window.MAPSVG[DIST[k].svg] ? Promise.resolve(window.MAPSVG[DIST[k].svg]) : fetch(DIST[k].svg).then(r => r.text()));
   function setDist(id, k) {
     dist[id] = k; const box = document.getElementById(id), card = box.closest(".card");
     card.querySelectorAll(".dtog button").forEach(b => b.classList.toggle("on", b.dataset.d === k));
