@@ -113,11 +113,13 @@
       else hexFill(key, view === "h");
       labels(view === "p" ? null : key, view === "h"); };
     const step = k => {
-      tipOn = k >= 3; pts.style.display = "";
-      if (k <= 2) { hx.forEach(p => { p.style.fill = "#F7EEF0"; p.style.fillOpacity = k === 2 ? .0 : 0; p.style.stroke = k === 2 ? "#cfc6b9" : "transparent"; }); labels(null); }
+      tipOn = k >= 3 && k < 7; pts.style.display = "";
+      if (k <= 2 || k === 7 || k === 8) { hx.forEach(p => { p.style.fill = "#F7EEF0"; p.style.fillOpacity = k === 2 ? .0 : 0; p.style.stroke = k === 2 ? "#cfc6b9" : "transparent"; }); labels(null); }
       if (k === 0) { showPts("all"); showHalo(0); }
       if (k === 1) { showPts("all"); showHalo("all"); }
       if (k === 2) { showPts("all"); showHalo("group"); }
+      if (k === 7) { showPts("for"); showHalo(0); }
+      if (k === 8) { showPts("inf"); showHalo(0); }
       if (k === 3) { hexFill("i"); labels("i"); showPts("inf"); showHalo(0); }
       if (k === 4) { hexFill("f"); labels("f"); showPts("for"); showHalo(0); }
       if (k === 5) { hexFill("v"); labels("v"); showPts("none"); showHalo(0); }
@@ -136,14 +138,15 @@
 
   // ---------- the index as a click-through: nodes → halos → scale → need → supply → index → 60+ ----------
   const fx = (d, n) => { const r = d.D.find(x => x.n === n); return r ? `<div class="e" data-n="${esc(n)}"><div class="pl">${esc(short(n))}</div><div class="eq">need ${r.i} × (1 − supply ${r.f}) → <em>${r.v}</em></div></div>` : ""; };
-  const istepsFor = k => { const d = DIST[k], hi = d.D.filter(x => x.v >= 60).length; return [
+  const ISORDER = [0, 7, 8, 1, 2, 5], ISTXT = [0, 4, 3, 1, 2, 5];
+  const istepsFor = k => { const d = DIST[k], hi = d.D.filter(x => x.v >= 60).length; const base = [
     ["Places", "Every place", `Six designed and six adapted layers, every place in the data for ${d.name}. Each layer is one kind of place: stoops, vendors, benches, shelters, parks, libraries…`],
-    ["Halo", "5-minute walk", "Each point spreads a soft halo, a 160 m Gaussian that is mostly gone by about 450 m: roughly how far someone would walk to stop there. Parks count more the bigger they are."],
-    ["Scale", "0 to 1", "Each layer is divided by its highest value in the district, so 1,972 stoops don’t drown out 5 libraries. Every <b style=\"color:#A85C5C\">adapted</b> and <b style=\"color:var(--green)\">designed</b> layer now runs 0–1 and weighs the same."],
-    ["Need", "Adapted", `Adapted layers averaged, then rescaled 0–1: stoops, barbershops, food vendors, laundromats, community gardens and bodegas. People stay here without being invited. <span class="mute">${d.liveI}</span>`],
-    ["Supply", "Designed", `Designed layers averaged, then rescaled 0–1: benches, bus shelters, parks & playgrounds, plazas & malls, POPS, libraries. What the city designs for pausing. <span class="mute">${d.live}</span>`],
+    ["Radius", "5-minute walk", "Each point spreads a soft halo, a 160 m Gaussian that is mostly gone by about 450 m: roughly how far someone would walk to stop there. Parks count more the bigger they are."],
+    ["Scale", "0 to 1", "Each layer is divided by its highest value in the district, so 1,972 stoops don’t drown out 5 libraries. Adapted layers are then averaged into <b style=\"color:#A85C5C\">need</b> and designed layers into <b style=\"color:var(--green)\">supply</b>, each rescaled 0–1."],
+    ["Adapted", "Need", `These layers count as need: stoops, barbershops, food vendors, laundromats, community gardens and bodegas. People stay here without being invited. <span class="mute">${d.liveI}</span>`],
+    ["Designed", "Supply", `These layers count as supply: benches, bus shelters, parks & playgrounds, plazas & malls, POPS and libraries. What the city designs for pausing. <span class="mute">${d.live}</span>`],
     ["Index", "0 to 100", `Need × (1 − supply), worked out street by street, then averaged into 240 m hexagons and scaled so the highest = 100. Because it multiplies before averaging, a hexagon’s two numbers won’t multiply out exactly.`],
-  ]; };
+  ]; return ISTXT.map(o => base[o]); };
   const ISTEPS = istepsFor("h");
   const stepl = document.getElementById("stepl"), spanel = document.getElementById("spanel"), idxBar = document.getElementById("idxbar"), idxLbl = document.getElementById("idxlbl");
   stepl.innerHTML = ISTEPS.slice(0, 6).map((x, k) => `<button data-k="${k}"><i>${k + 1}</i><b>${x[0]}</b><span>${x[1]}</span></button>`).join("");
@@ -153,11 +156,11 @@
     istep = k;
     [...stepl.children].forEach((b, j) => { b.classList.toggle("on", j === k); b.classList.toggle("done", j < k); });
     spanel.innerHTML = istepsFor(dist.idxmap)[k][2];
-    const key = k === 3 ? "i" : k === 4 ? "f" : k >= 5 ? "v" : null;
+    const o = ISORDER[k], key = o === 3 ? "i" : o === 4 ? "f" : o === 5 ? "v" : null;
     idxBar.style.background = key ? `linear-gradient(90deg,${RAMP[key].join(",")})` : "transparent";
     idxLbl.textContent = key ? NAMES[key] : "";
     idxBar.parentNode.style.opacity = key ? 1 : 0;
-    if (maps.idxmap) maps.idxmap.step(k);
+    if (maps.idxmap) maps.idxmap.step(o);
   }
   spanel.addEventListener("click", e => { const el = e.target.closest(".e"); if (!el || !maps.idxmap) return; maps.idxmap.select(maps.idxmap.D.findIndex(dd => dd.n === el.dataset.n)); });
   const getSvg = k => svgs[k] = svgs[k] || (window.MAPSVG && window.MAPSVG[DIST[k].svg] ? Promise.resolve(window.MAPSVG[DIST[k].svg]) : fetch(DIST[k].svg).then(r => r.text()));
