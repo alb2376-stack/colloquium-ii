@@ -694,7 +694,7 @@ html,body{background-color:#F5F2EA!important;background-image:linear-gradient(rg
 
 /* test layouts */#c-photos>.bd,#c-qual-diagrams>.bd{zoom:1!important}#c-photos .row{gap:0!important;align-items:flex-start}#c-photos .grp{position:relative}#c-photos .ph{height:470px!important;box-shadow:0 10px 18px rgba(31,53,80,.18);background:#fff;padding:10px;border:0!important;transition:transform .3s}#c-photos .ph img{width:100%;height:100%;object-fit:cover}#c-photos .row .row>.grp{margin-left:-26px}#c-photos .grp:nth-child(odd)>.ph{transform:rotate(-3deg)}#c-photos .grp:nth-child(even)>.ph{transform:rotate(2.5deg) translateY(36px)}#c-photos .row>.grp:first-child>.ph{transform:rotate(-4deg);outline:6px solid #C46682;outline-offset:-6px}#c-photos .ph::before{content:"";position:absolute;left:50%;top:-12px;width:110px;height:26px;margin-left:-55px;background:#5F7FA6;opacity:.75;transform:rotate(-6deg);z-index:2}#c-photos .grp:nth-child(even)>.ph::before{background:#C46682;transform:rotate(5deg)}#c-photos .cap{margin-top:46px;padding:0 16px}#c-photos .k{border:0!important;font-family:"Courier New","Courier Prime",monospace!important;font-weight:400!important;text-transform:lowercase;color:#4E5D73;margin-bottom:22px!important}#c-qual-diagrams>.bd{margin:0 -40px -28px;position:relative}#c-qual-diagrams>.bd>div{gap:0!important}#c-qual-diagrams>.bd>div>.col{padding:40px 60px 30px}#c-qual-diagrams>.bd>div>.col:first-child{background:#DCE3EE}#c-qual-diagrams>.bd>div>.col:last-child{background:#F1DCE2}#c-qual-diagrams .a2pcbig{height:560px!important;width:auto!important}#c-qual-diagrams .a2pcbig img{height:100%;width:auto}
 
-/* draft aesthetic */img[src="img/b1.jpg"],img[src="img/b3.jpg"],img[src="img/b4.jpg"],img[src="img/q1.jpg"],img[src="img/q3.jpg"],img[src="img/q4.jpg"],img[src="img/q5.jpg"],img[src="img/q6.jpg"],img[src="img/q7.jpg"]{filter:url(#duoB) contrast(1.08)}img[src="img/shed_8729.jpg"],img[src="img/b2.jpg"],img[src="img/b5.jpg"],img[src="img/define.jpg"],img[src="img/q2.jpg"],img[src="img/q8.jpg"],img[src="img/q9.jpg"]{filter:url(#duoP) contrast(1.08)}html,body{background-image:none!important}.hint2,.where{visibility:hidden!important}
+/* draft aesthetic */img[src="img/ht_b1.jpg"],img[src="img/ht_b3.jpg"],img[src="img/ht_b4.jpg"],img[src="img/q1.jpg"],img[src="img/q3.jpg"],img[src="img/q4.jpg"],img[src="img/q5.jpg"],img[src="img/q6.jpg"],img[src="img/q7.jpg"]{filter:url(#duoB) contrast(1.08)}img[src="img/ht_shed_8729.jpg"],img[src="img/ht_b2.jpg"],img[src="img/ht_b5.jpg"],img[src="img/ht_define.jpg"],img[src="img/q2.jpg"],img[src="img/q8.jpg"],img[src="img/q9.jpg"]{filter:url(#duoP) contrast(1.08)}html,body{background-image:none!important}.hint2,.where{visibility:hidden!important}
 
 /* title mix 1+4 */.card:not([data-rv]):not([data-sec="0"]){padding-left:150px!important;padding-bottom:78px!important}.card:not([data-rv]):not([data-sec="0"])>.ttl{position:absolute!important;left:40px;top:40px;bottom:40px;width:60px;height:auto!important;padding:0!important;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.card:not([data-rv]):not([data-sec="0"])>.ttl h2{writing-mode:vertical-rl;transform:rotate(180deg);font-size:46px!important;white-space:nowrap;text-transform:lowercase;letter-spacing:-.01em!important;line-height:1;opacity:1!important}.card:not([data-rv]):not([data-sec="0"])::before{content:"";position:absolute;left:118px;top:40px;bottom:40px;border-left:1.5px solid #1F3550}.card:not([data-rv]):not([data-sec="0"])>.ttl .rt{position:absolute;left:110px;top:-6px;writing-mode:horizontal-tb;transform:none;white-space:nowrap;font-family:"Courier New","Courier Prime",monospace!important;font-weight:400!important;text-transform:lowercase!important;font-size:22px!important;color:#C46682!important;opacity:1!important}.card:not([data-rv]):not([data-sec="0"])::after{content:attr(data-sec) ".";position:absolute;left:150px;right:44px;bottom:26px;border-top:1.5px solid #1F3550;padding-top:8px;text-align:right;font:400 22px "Courier New","Courier Prime",monospace;color:#8A93A3}.card .ttl>*{transform:none}
 
@@ -735,6 +735,19 @@ html,body{background-color:#F5F2EA!important;background-image:linear-gradient(rg
 #title.cov .cbgb{left:-760px!important;width:1960px!important;object-position:50% 50%}#title.cov .cbgp{left:980px!important;width:2000px!important;object-position:45% 50%}#title.cov .cbgp,#title.cov .cbgb{top:-260px!important;height:1760px!important;opacity:.42!important}
 
 /* cover: name + colloquium */#title.cov>.csub,#title.cov>.cname{display:block!important;position:absolute;left:auto!important;right:0;text-align:right!important;font-family:"Courier New","Courier Prime",monospace!important;font-style:normal!important;font-weight:400!important;font-size:40px!important;letter-spacing:.04em!important;color:#1F3550!important;z-index:5;margin:0!important}#title.cov>.csub{top:0!important}#title.cov>.cname{top:54px!important}
+
+
+/* map slide: two halftone images */#c-hero .a2two{display:flex;flex:1;min-height:0;margin:0 -40px -28px;position:relative}#c-hero .a2two img{flex:1;min-width:0;width:50%;height:100%;object-fit:cover;mix-blend-mode:multiply;max-width:none}#c-hero .a2two img+img{margin-left:-6%}#c-hero>.bd{zoom:1!important}
+
+#c-hero .a2two{flex-direction:row!important;height:880px;flex:none!important}#c-hero .a2two img{height:880px!important}
+
+#c-hero .a2two img{opacity:.42}
+
+#c-hero .a2two{align-self:stretch!important;width:calc(100% + 80px)!important;box-sizing:border-box}#c-hero .a2two img{flex:1 1 0!important;width:auto!important}
+
+/* halftone photos replace duotone filter */img[src^="img/ht_"]{filter:none!important}#c-hero>.ttl{position:absolute!important;left:auto!important;top:auto!important;right:92px!important;bottom:20px!important;height:auto!important;padding:0!important}#c-hero>.ttl h2{font-size:42px!important;text-transform:lowercase}#c-hero{padding-bottom:84px!important}
+
+/* riso progress dots */.hexrail::before{background:none!important;border-top:2px dotted rgba(31,53,80,.35);height:0!important;margin-top:-1px!important}.hexrail i{width:10px!important;height:10px!important;border-radius:50%!important;background:transparent!important;box-shadow:inset 0 0 0 1.5px #5F7FA6;clip-path:none!important}.hexrail i.past{background:#C46682!important;box-shadow:none}.hexrail i.cur{width:18px!important;height:18px!important;background:#5F7FA6!important;box-shadow:3px -2px 0 0 rgba(196,102,130,.75)!important;transform:none!important}.hexrail i:hover{transform:scale(1.3)!important}
 </style>
 </head>
 <body>
@@ -766,7 +779,7 @@ html,body{background-color:#F5F2EA!important;background-image:linear-gradient(rg
 <article class="card" id="c-hero" data-sec="0" style="left:4500px;top:60px;transform:scale(0.95)" data-scale="0.95">
   <div class="ttl"><h2>THE MAP</h2></div>
   <div class="rail in" data-n="8"></div>
-  <div class="bd" style="padding-top:calc(30*var(--u))"><div class="zm" style="flex:1" data-img="img/cover.jpg" data-ar="2.266"></div></div>
+  <div class="bd a2two"><img src="img/plaza_halftone.png" alt="Midtown plaza seating, blue halftone"><img src="img/cover_halftone.png" alt="Central Harlem sidewalk shed, pink halftone"></div>
 </article>
 <article class="card" id="c-photos" data-sec="1" style="left:300px;top:2600px;transform:scale(1.0)" data-scale="1.0">
   <div class="ttl"><h2>OBSERVATION</h2></div>
@@ -775,17 +788,17 @@ html,body{background-color:#F5F2EA!important;background-image:linear-gradient(rg
   <p class="lede" style="max-width:1700px"><b>A municipal loophole:</b> built for construction safety, used to sit, wait and gather. <b class="mr">But these places are not distributed equally.</b></p>
   <div class="gap"></div>
   <div class="row" style="gap:calc(30*var(--u))">
-      <div class="grp" style="flex:1.15"><div class="k">Sidewalk shed</div><button class="ph" style="height:calc(380*var(--u));border:4px solid var(--m)" data-full="img/shed_8729.jpg"><img src="img/shed_8729.jpg" alt="Sidewalk shed along a tower block, highlighted"></button></div>
+      <div class="grp" style="flex:1.15"><div class="k">Sidewalk shed</div><button class="ph" style="height:calc(380*var(--u));border:4px solid var(--m)" data-full="img/shed_8729.jpg"><img src="img/ht_shed_8729.jpg" alt="Sidewalk shed along a tower block, highlighted"></button></div>
       <div class="grp" style="flex:3"><div class="k">Midtown</div>
         <div class="row">
-          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b1.jpg"><img src="img/b1.jpg" alt="Designed plaza seating, mostly empty"></button><div class="cap"><b>1.</b>Designed plaza seating, mostly empty</div></div>
-          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b2.jpg"><img src="img/b2.jpg" alt="Workers on the ledge by the food truck"></button><div class="cap"><b>2.</b>Workers take the ledge by the food truck instead of POPS adjacent to it</div></div>
-          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b3.jpg"><img src="img/b3.jpg" alt="No smoking sign at a POPS"></button><div class="cap"><b>3.</b>No smoking sign, POPS, next to food truck</div></div>
+          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b1.jpg"><img src="img/ht_b1.jpg" alt="Designed plaza seating, mostly empty"></button><div class="cap"><b>1.</b>Designed plaza seating, mostly empty</div></div>
+          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b2.jpg"><img src="img/ht_b2.jpg" alt="Workers on the ledge by the food truck"></button><div class="cap"><b>2.</b>Workers take the ledge by the food truck instead of POPS adjacent to it</div></div>
+          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b3.jpg"><img src="img/ht_b3.jpg" alt="No smoking sign at a POPS"></button><div class="cap"><b>3.</b>No smoking sign, POPS, next to food truck</div></div>
         </div></div>
       <div class="grp" style="flex:2"><div class="k">Central Harlem</div>
         <div class="row">
-          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b4.jpg"><img src="img/b4.jpg" alt="Signage in a Harlem private park"></button><div class="cap"><b>4.</b>Signage in a Harlem Private Park</div></div>
-          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b5.jpg"><img src="img/b5.jpg" alt="125th Street vendors"></button><div class="cap"><b>5.</b>125th Street as an informal space for selling and lingering.</div></div>
+          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b4.jpg"><img src="img/ht_b4.jpg" alt="Signage in a Harlem private park"></button><div class="cap"><b>4.</b>Signage in a Harlem Private Park</div></div>
+          <div class="grp" style="flex:1"><button class="ph" style="height:calc(380*var(--u))" data-full="img/b5.jpg"><img src="img/ht_b5.jpg" alt="125th Street vendors"></button><div class="cap"><b>5.</b>125th Street as an informal space for selling and lingering.</div></div>
         </div></div>
     </div>
   </div>
@@ -795,7 +808,7 @@ html,body{background-color:#F5F2EA!important;background-image:linear-gradient(rg
   <div class="rail in" data-n="8"></div>
   <div class="bd"><div class="row" style="gap:80px;align-items:flex-start">
   <p class="lead" style="flex:1;padding-top:60px"><b class="mr">LINGER</b> · staying for an extended amount of time <b>without asking for permission, paying, or being asked to move.</b></p>
-  <button class="ph" style="width:640px;height:480px" data-full="img/define.jpg"><img src="img/define.jpg" alt="A shopfront with a chair outside on a Harlem sidewalk"></button>
+  <button class="ph" style="width:640px;height:480px" data-full="img/define.jpg"><img src="img/ht_define.jpg" alt="A shopfront with a chair outside on a Harlem sidewalk"></button>
  </div></div>
 </article>
 <article class="card" id="c-site" data-sec="2" style="left:3000px;top:2600px;transform:scale(0.8)" data-scale="0.8">
@@ -1196,7 +1209,7 @@ html,body{background-color:#F5F2EA!important;background-image:linear-gradient(rg
 </g>
 </svg></div>
    <div class="col" style="width:300px;flex:none;gap:10px;justify-content:center">
-    <button class="ph" style="height:225px;flex:none;border:4px solid var(--m)" data-full="img/shed_8729.jpg"><img src="img/shed_8729.jpg" alt="Sidewalk shed along a tower block, highlighted"></button>
+    <button class="ph" style="height:225px;flex:none;border:4px solid var(--m)" data-full="img/shed_8729.jpg"><img src="img/ht_shed_8729.jpg" alt="Sidewalk shed along a tower block, highlighted"></button>
     <div style="font-family:var(--mono);font-weight:700;font-size:20px;color:var(--m)">6. FDB · 134 · 87</div>
     <div style="font-size:17px;color:#4E5D73">Sidewalk shed<br>Context, not in the index</div>
    </div>

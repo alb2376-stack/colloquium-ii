@@ -267,7 +267,7 @@
   const heroC = document.getElementById("c-hero");
   const titleStop = { x: titleEl.offsetLeft - 120, y: titleEl.offsetTop - 80, w: titleEl.offsetWidth + 240, h: titleEl.offsetHeight + 160 };
   const cmapEl = titleEl.querySelector(".cmap"), mapR = cmapEl ? { x: titleEl.offsetLeft + cmapEl.offsetLeft - 40, y: titleEl.offsetTop + cmapEl.offsetTop - 120, w: cmapEl.offsetWidth + 80, h: cmapEl.offsetHeight + 160 } : pad(cardRect(heroC), 30);
-  const STOPS = [{ n: "Atlas of Lingering", r: titleStop }, { n: "The map", r: mapR, card: heroC, morph: 1 }, { n: "Overview", r: all, ov: 1 }];
+  const STOPS = [{ n: "Atlas of Lingering", r: titleStop }, { n: "The map", r: pad(cardRect(heroC), 30 * +heroC.dataset.scale), card: heroC }, { n: "Overview", r: all, ov: 1 }];
   secCards(0).filter(c => c !== heroC).forEach(c => STOPS.push({ n: c.querySelector("h2").textContent, r: pad(cardRect(c), 30 * +c.dataset.scale), card: c }));
   [1, 2, 3, 4].forEach(s => {
     STOPS.push({ n: `Brief · ${SECS[s - 1]}`, r: pad(partR(s), 140), p: s, sec: s });
@@ -276,7 +276,6 @@
       const rv = +c.dataset.reveal || 0; if (rv) { for (let k = 0; k < rv; k++) STOPS.push({ ...base, n: `${base.n} · ${k + 1}/${rv}`, rv: k }); } else if (!n) STOPS.push(base); else for (let k = 0; k < n; k++) STOPS.push({ ...base, n: `${base.n} · ${k + 1}/${n} ${ISTEPS[k][0]}`, step: k }); });
   });
   STOPS.push({ n: "Overview", r: all, ov: 1 });
-  STOPS.push({ n: "The map", r: pad(cardRect(heroC), 30), card: heroC });
 
   let cams = [], t = 0, tTarget = 0, cur = -1, raf = 0;
   const fitR = r => { const W = view.clientWidth, H = view.clientHeight, k = Math.min(W / r.w, H / r.h); return { k, cx: r.x + r.w / 2, cy: r.y + r.h / 2 }; };
