@@ -776,6 +776,9 @@ html,body{background-color:#F5F2EA!important;background-image:linear-gradient(rg
 #c-fieldwork .a2cl{display:none!important}#c-fieldwork .a2cx{flex:1!important;min-height:720px}#c-fieldwork .lx{left:6%;right:6%}#c-fieldwork .lo{width:300px}#c-fieldwork .lo b{font-size:30px}#c-fieldwork .lo em{font-size:24px}#c-fieldwork .lt{font-size:28px}#c-fieldwork .ll{font-size:26px}#c-fieldwork .lz{font-size:28px}
 #c-tops .bkb img{width:100%;height:100%;object-fit:cover;display:block;border-radius:8px 3px 3px 8px}
 /* observation: hero shed + strip */#c-photos>.bd{position:relative;padding:0 0 0 40%!important}#c-photos .gap{display:none}#c-photos .lede{font-size:34px!important;max-width:none!important;margin:0}#c-photos .bd>.row{gap:0!important;margin-top:56px;align-items:flex-start;display:flex!important;width:100%;gap:12px!important}#c-photos .bd>.row>.grp:first-child{position:absolute!important;left:-40px;top:-60px;bottom:-92px;width:calc(40% + 10px)}#c-photos .bd>.row>.grp:first-child>.k{display:none}#c-photos .bd>.row>.grp:first-child>.ph{height:100%!important;width:100%}#c-photos .bd>.row>.grp:nth-child(2),#c-photos .bd>.row>.grp:nth-child(3){margin:0!important;padding:0!important;border:0!important;min-width:0}#c-photos .bd>.row>.grp:nth-child(2){flex:3!important}#c-photos .bd>.row>.grp:nth-child(3){flex:2!important}#c-photos .bd>.row>.grp>.k{display:none}#c-photos .ph{transform:none!important;box-shadow:none!important;padding:0!important;background:none!important;outline:0!important;border:0!important;height:520px!important}#c-photos .ph::before{display:none!important}#c-photos .row .row{gap:12px!important}#c-photos .row .row>.grp{margin-left:0!important;transform:none!important}#c-photos .cap{display:none!important}#c-photos .lede2{margin:44px 0 0;font-size:34px;line-height:1.3}
+#c-photos .bd>.row>.grp:first-child{z-index:5}#c-photos .bd>.row>.grp:first-child>.ph,#c-photos .bd>.row>.grp:first-child>.ph img{display:block;width:100%;height:100%!important;transition:none!important;transform:none!important}#c-photos>.bd{min-height:700px}
+#c-obs-matrix>.bd{padding-top:0!important;margin-top:-40px}#c-obs-matrix .ph img{width:88%!important;margin:0 auto;display:block}
+#c-simulation[data-rv] .a2z .col>svg.qsvg{display:block;width:calc(100% - 100px);height:auto;margin:0 50px 100px}
 </style>
 </head>
 <body>
@@ -1270,7 +1273,28 @@ html,body{background-color:#F5F2EA!important;background-image:linear-gradient(rg
 <article class="card" id="c-simulation" data-sec="4" data-reveal="3" style="left:10200px;top:2600px;transform:scale(1.0)" data-scale="1.0">
   <div class="ttl"><h2>SIMULATION · TOPS</h2></div>
   <div class="rail in" data-n="8"></div>
-  <div class="bd"><div class="a2tops a2z"><div class="col a2z1"><div class="k">borrowing from POPS</div><img src="img/tops_pops.png" alt="POPS incentivizes public space with floor area; the shed is the loophole; TOPS incentivizes public space with an adjusted renewal surcharge"></div><div class="col a2z2"><div class="k">who qualifies?</div><img src="img/tops_qualifies.png" alt="A shed with a Linger Index of 60 or more qualifies for Kit I, II or III; sheds below 60 pay an overstay fee and renewal surcharge into the TOPS fund"></div><div class="col a2z3"><div class="k">proposal</div><img src="img/tops_kits.png" alt="TOPS shed with kits to sit, lean, sell and gather"></div></div></div>
+  <div class="bd"><div class="a2tops a2z"><div class="col a2z1"><div class="k">borrowing from POPS</div><img src="img/tops_pops.png" alt="POPS incentivizes public space with floor area; the shed is the loophole; TOPS incentivizes public space with an adjusted renewal surcharge"></div><div class="col a2z2"><div class="k">who qualifies?</div><svg class="qsvg" viewBox="20 0 1660 700" role="img" aria-label="Who qualifies: a shed with a Linger Index of 60 or more hosts a kit; Kit I 87 to 100 most infrastructure, Kit II 74 to 86 more, Kit III 60 to 73 basic; hosting a kit earns a reduced renewal surcharge; sheds below the index are not in TOPS and pay an overstay fee plus renewal surcharge that funds the kits" font-family="Courier New,Courier Prime,monospace">
+<g fill="none" stroke="#A85C5C" stroke-width="4"><circle cx="150" cy="260" r="82"/></g>
+<text x="150" y="268" text-anchor="middle" font-size="30" fill="#A85C5C">shed</text>
+<g font-size="24" fill="#A85C5C"><circle cx="70" cy="410" r="6"/><text x="90" y="418">existing · up now</text><circle cx="70" cy="450" r="6"/><text x="90" y="458">new · over 6 floors</text></g>
+<path d="M232 260H350" stroke="#1F3550" stroke-width="4" fill="none"/><path d="M336 244l18 16-18 16" stroke="#1F3550" stroke-width="4" fill="none"/>
+<path d="M350 260L470 170L590 260L470 350Z" fill="none" stroke="#C46682" stroke-width="4"/>
+<text x="470" y="254" text-anchor="middle" font-size="26" fill="#C46682">Linger</text><text x="470" y="286" text-anchor="middle" font-size="26" fill="#C46682">Index 60+?</text>
+<path d="M590 260H700M700 120V400M700 120H760M700 260H760M700 400H760" stroke="#1F3550" stroke-width="4" fill="none"/>
+<text x="640" y="244" text-anchor="middle" font-size="24" fill="#C46682">yes</text>
+<circle cx="840" cy="120" r="76" fill="#7E3A55"/><text x="840" y="130" text-anchor="middle" font-size="32" fill="#F5F2EA">Kit I</text>
+<circle cx="840" cy="260" r="76" fill="#C46682"/><text x="840" y="270" text-anchor="middle" font-size="32" fill="#F5F2EA">Kit II</text>
+<circle cx="840" cy="400" r="76" fill="#E7B0BE"/><text x="840" y="410" text-anchor="middle" font-size="32" fill="#7E3A55">Kit III</text>
+<g font-size="28" fill="#1F3550"><text x="950" y="116" font-weight="700">87–100</text><text x="950" y="150">most infr.</text><text x="950" y="256" font-weight="700">74–86</text><text x="950" y="290">more infr.</text><text x="950" y="396" font-weight="700">60–73</text><text x="950" y="430">basic</text></g>
+<path d="M1170 120H1200V400H1170M1200 260H1240" stroke="#C46682" stroke-width="4" fill="none"/>
+<rect x="1240" y="206" width="420" height="108" rx="54" fill="#C46682"/>
+<text x="1450" y="250" text-anchor="middle" font-size="26" fill="#F5F2EA">host a kit →</text><text x="1450" y="286" text-anchor="middle" font-size="26" fill="#F5F2EA">reduced renewal surcharge</text>
+<path d="M470 350V500" stroke="#1F3550" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round" fill="none"/>
+<circle cx="470" cy="566" r="66" fill="none" stroke="#1F3550" stroke-width="4"/><text x="470" y="576" text-anchor="middle" font-size="30" fill="#1F3550">no</text>
+<text x="470" y="672" text-anchor="middle" font-size="24" fill="#4E5D73">not in TOPS</text>
+<path d="M536 566H700" stroke="#1F3550" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round" fill="none"/>
+<g font-size="26" fill="#4E5D73"><text x="730" y="540">overstay fee</text><text x="730" y="574">+ renewal surcharge</text><text x="730" y="608" fill="#1F3550">→ TOPS fund → kits</text></g>
+</svg></div><div class="col a2z3"><div class="k">proposal</div><img src="img/tops_kits.png" alt="TOPS shed with kits to sit, lean, sell and gather"></div></div></div>
 </article>
 <article class="card" id="c-closing" data-sec="4" style="left:10200px;top:3800px;transform:scale(0.9)" data-scale="0.9">
   <div class="ttl"><h2 class="a2vh">Closing</h2></div>
