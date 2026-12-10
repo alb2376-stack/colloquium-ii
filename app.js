@@ -257,9 +257,7 @@
   [1, 2, 3, 4].forEach(s => {
     const cl = union(secCards(s).map(cardRect));
     const ax = cl.x + cl.w / 2, ay = briefR.y + briefR.h + 70, l = [cl.x, cl.y - 60], r = [cl.x + cl.w, cl.y - 60];
-    lk += `<g class="cone" data-s="${s}"><polygon points="${ax},${ay} ${l} ${r}" fill="${["#A9C2DD", "#e88f3a", "#5F7FA6", "#8a6bbf", "#f2c94c"][s - 1]}" fill-opacity=".13"/>`;
-    lk += `<path d="M${ax},${ay}L${l}M${ax},${ay}L${r}" stroke="#3a3836" stroke-width="5" stroke-dasharray="26 22" fill="none"/>`;
-    lk += `<circle cx="${ax}" cy="${ay}" r="46" fill="none" stroke="#C46682" stroke-width="8"/><circle cx="${ax}" cy="${ay}" r="13" fill="#C46682"/>`;
+    lk += `<g class="cone" data-s="${s}">`;
     lk += `<text x="${cl.x}" y="${cl.y - 100}" font-family="Hanken Grotesk, Helvetica, sans-serif" font-weight="900" font-size="64" fill="#C46682">${SECS[s - 1].toUpperCase()}</text></g>`;
   });
   links.innerHTML = lk;
