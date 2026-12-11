@@ -785,6 +785,11 @@ html,body{background-color:#F5F2EA!important;background-image:linear-gradient(rg
 #c-photos .cap{display:block!important;margin-top:12px!important;font-size:21px;line-height:1.3;color:#8b94a6;font-weight:400}#c-photos .cap b{color:#c9a9b3;margin-right:6px}#c-photos .cap.strong{color:#1F3550;font-weight:800;font-size:23px}#c-photos .cap.strong b{color:#C46682}
 #notes,.notes,.notes.on{display:none!important}
 #c-simulation .a2z3{flex-direction:row!important;align-items:center;gap:20px}#c-simulation .a2z3>img{flex:0 1 auto;width:auto;height:800px;max-width:100%;margin:0 0 130px 70px!important;object-fit:contain}.pcall{flex:0 0 400px;display:flex;flex-direction:column;align-items:center;gap:14px;font-family:"Courier Prime","Courier New",monospace;color:#1F3550;margin-bottom:90px}.pdays{width:210px;height:210px;border:5px solid #C46682;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}.pdays b{font-family:"Hanken Grotesk",Arial,sans-serif;font-weight:900;font-size:72px;line-height:1;letter-spacing:-2px}.pdays span{font-size:30px;color:#A85C5C;margin-top:6px}.pst{font-size:30px;font-weight:700}.pmap{width:360px;height:auto;display:block}.pli{font-size:28px;background:#C46682;color:#F5F2EA;padding:8px 24px;border-radius:999px;white-space:nowrap}.pli b{font-family:"Hanken Grotesk",Arial,sans-serif;font-weight:900;font-size:34px;margin-left:6px}
+@media (max-width:900px){header.chrome .hd{display:flex;justify-content:space-between;height:40px;padding:0 14px 6px}header.chrome .hd .prog,header.chrome .hd .hr{display:none}header.chrome .hexrail{transform:scale(.8);transform-origin:left top}#view{top:52px!important;bottom:0!important}footer.chrome .ft span,footer.chrome .ctrl .where,#ovb,#nb{display:none!important}footer.chrome .ft{height:0;border:0;background:none}footer.chrome .ctrl{position:fixed;left:0;right:0;bottom:12px;justify-content:space-between;padding:0 14px;pointer-events:none;z-index:60}footer.chrome .ctrl #prev,footer.chrome .ctrl #next{pointer-events:auto;width:58px;height:58px;min-width:58px;border-radius:50%;font-size:28px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(245,242,234,.92)!important;color:#1F3550;box-shadow:inset 0 0 0 3px #C46682,0 2px 8px rgba(31,53,80,.18)}footer.chrome .ctrl #prev:active,footer.chrome .ctrl #next:active{background:#C46682!important;color:#F5F2EA}}
+@media (max-height:500px) and (orientation:landscape){footer.chrome .ctrl #prev,footer.chrome .ctrl #next{width:46px;height:46px;min-width:46px;font-size:22px}footer.chrome .ctrl{bottom:8px}header.chrome .hd{height:34px}#view{top:42px!important}}
+@media (max-width:900px){body.oncover footer.chrome{opacity:1!important}body.oncover #prev{visibility:hidden}}
+#rot{display:none}
+@media (max-width:700px) and (orientation:portrait){#rot{display:block;position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:60;background:#1F3550;color:#F5F2EA;font:700 14px/1 var(--body);padding:9px 16px;border-radius:999px;white-space:nowrap;pointer-events:none}}
 </style>
 </head>
 <body>
@@ -1315,6 +1320,7 @@ html,body{background-color:#F5F2EA!important;background-image:linear-gradient(rg
 </article>
 </div></main>
 
+<div id="rot">Turn your phone sideways</div>
 <footer class="chrome bot">
   <div class="rail" data-n="7"></div>
   <div class="ft"><span>aqila bakri <i class="fdot">·</i> Columbia GSAPP</span>

@@ -352,9 +352,13 @@
   new ResizeObserver(() => { refit(); render(); }).observe(view);
 
   view.addEventListener("wheel", e => { e.preventDefault(); moveTo(tTarget + (e.deltaY + e.deltaX) * 0.0022); }, { passive: false });
-  let touchY = null;
-  view.addEventListener("touchstart", e => { touchY = e.touches[0].clientY; }, { passive: true });
-  view.addEventListener("touchmove", e => { if (touchY == null) return; moveTo(tTarget + (touchY - e.touches[0].clientY) * 0.006); touchY = e.touches[0].clientY; }, { passive: true });
+  let touchY = null, sx = 0, sy = 0, horiz = false;
+  view.addEventListener("touchstart", e => { touchY = e.touches[0].clientY; sx = e.touches[0].clientX; sy = touchY; horiz = false; }, { passive: true });
+  view.addEventListener("touchmove", e => { if (touchY == null) return; const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+    if (!horiz && Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.3) horiz = true;
+    if (horiz) return;
+    moveTo(tTarget + (touchY - e.touches[0].clientY) * 0.006); touchY = e.touches[0].clientY; }, { passive: true });
+  view.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - sx; if (horiz && Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); horiz = false; touchY = null; }, { passive: true });
 
   world.addEventListener("click", e => {
     const c = e.target.closest(".card");
