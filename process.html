@@ -116,6 +116,27 @@ main>section>h2{
   main>section>h2{padding-top:6px}
   #section-5 .workflow,#section-1 .brief,#section-8 .atlas-link{margin-top:8px}
 }
+
+#poster .reader-frame{container-name:poster}
+.poster-layout{
+  --legend-width:clamp(92px,14cqw,158px);
+  --legend-gap:clamp(7px,2cqw,24px);
+  width:min(100%,calc(66.667cqh + var(--legend-width) + var(--legend-gap)));
+  display:grid;grid-template-columns:minmax(0,1fr) var(--legend-width);
+  gap:var(--legend-gap);align-items:center;
+}
+.poster-layout .poster-stack{width:100%}
+.poster-stack .vellum,.poster-stack .vellum-underlay{opacity:.64}
+.vellum-legend{display:grid;gap:6px}
+.vellum-legend img{display:block;width:100%;height:auto}
+.vellum-legend.all img{max-height:21cqh;object-fit:contain;object-position:left center}
+@container poster (max-height:450px){
+  .vellum-legend.all{grid-template-columns:1fr 1fr;gap:4px}
+}
+@keyframes vellum-swing{
+  from{transform:perspective(1400px) rotateY(-170deg) rotateZ(-4deg);opacity:.38}
+  to{transform:none;opacity:.64}
+}
 </style>
 </head>
 <body>
@@ -146,11 +167,12 @@ main>section>h2{
       <button type="button" class="reader-next" aria-disabled="false">Next</button>
     </div>
     <div class="reader-frame">
-      <div class="poster-stack">
+      <div class="poster-layout"><div class="poster-stack">
         <img class="reader-page poster-base" src="img/process/poster.jpg" alt="Atlas of Lingering poster">
+        <div class="vellum-stack" aria-hidden="true"></div>
         <img class="reader-page vellum" alt="" hidden>
         <button type="button" class="flip-sheet" aria-label="Flip vellum"></button>
-      </div>
+      </div><div class="vellum-legend"></div></div>
     </div>
   </section>
   <section id="zine" class="reader" aria-label="Zine" hidden>
@@ -206,7 +228,8 @@ const posterPages = [
   ['velum-1.png', 'Designer'],
   ['velum-2.png', 'Adapted'],
   ['velum-3.png', 'Radius/Halo'],
-  ['velum-4.png', 'Index']
+  ['velum-4.png', 'Index'],
+  [null, 'All layers']
 ];
 const zineSpreads = [[1], [2, 3], [4, 5], [6, 7], [8]];
 const zinePages = zineSpreads.map(pages => [
@@ -218,6 +241,8 @@ function setupReader(id, pages) {
   const reader = document.getElementById(id);
   const overlay = reader.querySelector('.vellum');
   const flipSheet = reader.querySelector('.flip-sheet');
+  const stack = reader.querySelector('.vellum-stack');
+  const legend = reader.querySelector('.vellum-legend');
   const image = overlay || reader.querySelector('.reader-page');
   const animate = matchMedia('(prefers-reduced-motion: no-preference)');
   const spread = reader.querySelector('.zine-spread');
@@ -229,8 +254,29 @@ function setupReader(id, pages) {
   let reversing = false;
   let animateIncoming = true;
 
+  function renderPosterLayers() {
+    const all = index === pages.length - 1;
+    stack.replaceChildren(...pages.slice(1, index).map(([file]) => {
+      const sheet = new Image();
+      sheet.className = 'reader-page vellum-underlay';
+      sheet.src = `img/process/${file}`;
+      sheet.alt = '';
+      return sheet;
+    }));
+
+    legend.classList.toggle('all', all);
+    const keys = all ? [1, 2, 3, 4] : index === 0 ? [] : [index];
+    legend.replaceChildren(...keys.map(number => {
+      const key = new Image();
+      key.src = `img/process/velum-legend-${number}.png`;
+      key.alt = `${pages[number][1]} legend`;
+      return key;
+    }));
+  }
+
   function render() {
     const [file, label] = pages[index];
+    if (overlay) renderPosterLayers();
     image.classList.remove('turn-back');
     if (file) {
       image.src = `img/process/${file}`;
@@ -275,7 +321,7 @@ function setupReader(id, pages) {
       else finish();
       return;
     }
-    animateIncoming = true;
+    animateIncoming = !(overlay && index === pages.length - 1);
     index = target;
     render();
   }
