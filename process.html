@@ -88,6 +88,21 @@ h2{font-size:clamp(26px,4vw,42px);font-weight:900}
 .zine-spread .reader-page{width:50%}
 .zine-spread.single .reader-page{width:100%}
 .zine-spread .reader-page:first-child{transform-origin:right center}
+
+.poster-stack .vellum{transform-origin:top left;backface-visibility:visible}
+.poster-stack .flip-sheet{
+  position:absolute;inset:0;width:100%;height:100%;padding:0;
+  border:0;background:transparent;cursor:pointer;touch-action:pan-y;
+}
+.poster-stack .flip-sheet[aria-disabled="true"]{cursor:default}
+@keyframes vellum-swing{
+  from{transform:perspective(1400px) rotateY(-170deg) rotateZ(-4deg);opacity:.72}
+  to{transform:none;opacity:1}
+}
+@media(prefers-reduced-motion:no-preference){
+  .vellum.turn-page{animation:vellum-swing .55s ease-out}
+  .vellum.turn-back{animation:vellum-swing .55s ease-in reverse both}
+}
 </style>
 </head>
 <body>
@@ -120,6 +135,7 @@ h2{font-size:clamp(26px,4vw,42px);font-weight:900}
       <div class="poster-stack">
         <img class="reader-page poster-base" src="img/process/poster.jpg" alt="Atlas of Lingering poster">
         <img class="reader-page vellum" alt="" hidden>
+        <button type="button" class="flip-sheet" aria-label="Flip vellum"></button>
       </div>
     </div>
   </section>
@@ -186,6 +202,7 @@ const zinePages = zineSpreads.map(pages => [
 function setupReader(id, pages) {
   const reader = document.getElementById(id);
   const overlay = reader.querySelector('.vellum');
+  const flipSheet = reader.querySelector('.flip-sheet');
   const image = overlay || reader.querySelector('.reader-page');
   const animate = matchMedia('(prefers-reduced-motion: no-preference)');
   const spread = reader.querySelector('.zine-spread');
@@ -194,6 +211,8 @@ function setupReader(id, pages) {
   const previous = reader.querySelector('.reader-prev');
   const next = reader.querySelector('.reader-next');
   let index = 0;
+  let reversing = false;
+  let animateIncoming = true;
 
   function render() {
     const [file, label] = pages[index];
@@ -202,9 +221,6 @@ function setupReader(id, pages) {
       image.src = `img/process/${file}`;
       image.alt = label;
       image.hidden = false;
-    } else if (!image.hidden && animate.matches) {
-      image.classList.remove('turn-page');
-      image.classList.add('turn-back');
     } else {
       image.hidden = true;
     }
@@ -222,26 +238,42 @@ function setupReader(id, pages) {
     }
     previous.setAttribute('aria-disabled', String(index === 0));
     next.setAttribute('aria-disabled', String(index === pages.length - 1));
+    if (flipSheet) flipSheet.setAttribute('aria-disabled', next.getAttribute('aria-disabled'));
   }
 
   function turn(direction) {
     const target = index + direction;
-    if (target < 0 || target >= pages.length) return;
+    if (reversing || target < 0 || target >= pages.length) return;
+    if (overlay && direction < 0 && animate.matches && !image.hidden) {
+      reversing = true;
+      image.classList.remove('turn-page');
+      void image.offsetWidth;
+      image.classList.add('turn-back');
+      const reverse = image.getAnimations()[0];
+      const finish = () => {
+        reversing = false;
+        animateIncoming = false;
+        index = target;
+        render();
+      };
+      if (reverse) reverse.finished.then(finish, finish);
+      else finish();
+      return;
+    }
+    animateIncoming = true;
     index = target;
     render();
   }
 
   image.addEventListener('load', () => {
-    if (!pages[index][0]) return;
+    if (!pages[index][0] || !animateIncoming) return;
     image.classList.remove('turn-page');
     void image.offsetWidth;
     image.classList.add('turn-page');
   });
-  image.addEventListener('animationend', () => {
-    if (!pages[index][0]) image.hidden = true;
-  });
   previous.addEventListener('click', () => turn(-1));
   next.addEventListener('click', () => turn(1));
+  flipSheet?.addEventListener('click', () => turn(1));
   reader.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
