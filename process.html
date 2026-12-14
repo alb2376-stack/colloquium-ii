@@ -9,23 +9,61 @@
 
 @font-face{font-family:"Hanken Grotesk";font-weight:900;src:url(fonts/hanken-grotesk-latin-900-normal.woff2)}
 @font-face{font-family:"Courier Prime";font-weight:400;src:url(fonts/courier-prime-latin-400-normal.woff2)}
-.modes{display:flex;gap:18px;align-items:center;pointer-events:auto;font:600 14px "Hanken Grotesk",sans-serif;white-space:nowrap;justify-self:start;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+@font-face{font-family:"Cutive Mono";font-weight:400;src:url(fonts/cutive-mono-latin-400-normal.woff2)}
+:root{--head:"Hanken Grotesk","Neue Haas Grotesk Display Pro",Helvetica,Arial,sans-serif;--body:"Cutive Mono","Courier Prime","Courier New",monospace}
+.modes{display:flex;gap:18px;align-items:center;pointer-events:auto;font:600 14px var(--head);white-space:nowrap;justify-self:start;font-size:13px}
 .modes a{color:#1F3550;text-decoration:none;padding:9px 0 5px;border-bottom:3px solid transparent}
 .modes a[aria-current],.modes a:hover{border-color:#C46682}
 @media(max-width:1150px),(max-height:520px){.modes{font-size:11px;gap:12px}}
 
-body{margin:0;background:#F5F2EA;color:#1F3550;font:600 16px "Hanken Grotesk",sans-serif}
+body{margin:0;height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:#F5F2EA;color:#1F3550;font:600 16px var(--head)}
 header{padding:10px 28px}
-main{width:min(90%,1050px);margin:5vh auto 10vh}
-h1{font-weight:900;font-size:clamp(38px,7vw,90px);letter-spacing:-.055em;margin:0 0 .65em}
+main{width:min(90%,1050px);margin:0 auto;padding-bottom:12px;min-height:0;flex:1;display:flex;flex-direction:column}
+h1{font-weight:900;font-size:clamp(28px,5vw,64px);margin:0 0 .15em}
 
-.sections{display:flex;flex-wrap:wrap;gap:8px 18px;padding-bottom:20px;background:radial-gradient(circle,#5F7FA6 1px,transparent 1.3px) left bottom/7px 3px repeat-x}
+body:has(.reader:not([hidden])) main>h1{display:none}
+.sections{display:flex;flex-wrap:wrap;gap:8px 18px;padding-bottom:20px;border-bottom:1px dotted #5F7FA6}
 .sections a{display:flex;gap:6px;align-items:baseline;color:#1F3550;text-decoration:none;padding:10px 0 6px;border-bottom:3px solid transparent}
-.sections span{font:400 15px "Courier Prime",monospace;color:#7E3A55}
+.sections span{font:inherit;color:#7E3A55}
 .sections a[aria-current],.sections a:hover{border-color:#C46682}
-h2{font-size:clamp(26px,4vw,42px);letter-spacing:-.01em;font-weight:900}
+h2{font-size:clamp(26px,4vw,42px);font-weight:900}
 @media(max-width:600px){.sections{font-size:14px;gap:4px 13px}}
 @media(max-width:1000px),(max-height:520px){header{padding:9px 42px}}
+
+.reader:not([hidden]){display:flex;flex:1;flex-direction:column;min-height:0;margin-top:8px}
+.reader-controls{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}
+.reader-controls button{font:inherit;background:#F5F2EA;color:#1F3550;border:1px solid #5F7FA6;padding:6px 10px;min-height:36px;cursor:pointer}
+.reader-controls button[aria-disabled="true"]{opacity:.45;cursor:default}
+.reader-controls output{font:400 16px var(--body);text-align:center}
+.reader-frame{flex:1;min-height:0;overflow:clip}
+#poster .reader-frame{display:grid;place-items:center;container-type:size}
+.poster-stack{position:relative;width:min(100%,66.667cqh);aspect-ratio:2/3;isolation:isolate}
+.reader-page[hidden]{display:none}
+.poster-stack .reader-page{position:absolute;inset:0;mix-blend-mode:multiply}
+.reader-page{display:block;width:100%;height:100%;object-fit:contain;transform-origin:left center}
+@keyframes turn-page{from{transform:perspective(1000px) rotateY(-65deg);opacity:.35}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){.turn-page{animation:turn-page .32s ease-out}.turn-back{animation:turn-page .32s ease-in reverse both}}
+@media(max-width:600px),(max-height:520px){
+  .sections{gap:1px 12px;padding-bottom:8px}
+  .sections a{padding:4px 0 2px}
+}
+
+/* Section rail typography and states from the presentation deck. */
+.sections{column-gap:44px;row-gap:8px}
+.sections a{
+  color:#8A93A3;
+  font:400 13px var(--head);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  border:0;
+}
+.sections a span{color:inherit;opacity:.25;margin-right:4px}
+.sections a:hover,.sections a[aria-current]{color:#1F3550}
+.sections a[aria-current]{font-weight:700}
+@media(max-width:1000px),(max-height:520px){
+  .sections{column-gap:14px;row-gap:2px}
+  .sections a{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -33,6 +71,8 @@ h2{font-size:clamp(26px,4vw,42px);letter-spacing:-.01em;font-weight:900}
 <main>
   <h1>Atlas of Lingering</h1>
   <nav class="sections">
+    <a href="#poster" aria-current="location">Poster</a>
+    <a href="#zine">Zine</a>
     <a href="#section-1"><span>1.</span>Project Brief</a>
     <a href="#section-2"><span>2.</span>Project Description</a>
     <a href="#section-3"><span>3.</span>Computational Methods</a>
@@ -44,8 +84,29 @@ h2{font-size:clamp(26px,4vw,42px);letter-spacing:-.01em;font-weight:900}
     <a href="#section-9"><span>9.</span>Data</a>
     <a href="#section-10"><span>10.</span>Materials/Sensors</a>
     <a href="#section-11"><span>11.</span>Research/Bibliography</a>
-    <a href="./"><span>12.</span>Final Review Slide Deck ↗</a>
+    <a href="./"><span>12.</span>Final Review Slide Deck</a>
   </nav>
+  <section id="poster" class="reader" aria-label="Poster">
+    <div class="reader-controls">
+      <button type="button" class="reader-prev" aria-disabled="true">Previous</button>
+      <output></output>
+      <button type="button" class="reader-next" aria-disabled="false">Next</button>
+    </div>
+    <div class="reader-frame">
+      <div class="poster-stack">
+        <img class="reader-page poster-base" src="img/process/poster.jpg" alt="Atlas of Lingering poster">
+        <img class="reader-page vellum" alt="" hidden>
+      </div>
+    </div>
+  </section>
+  <section id="zine" class="reader" aria-label="Zine" hidden>
+    <div class="reader-controls">
+      <button type="button" class="reader-prev" aria-disabled="true">Previous</button>
+      <output></output>
+      <button type="button" class="reader-next" aria-disabled="false">Next</button>
+    </div>
+    <div class="reader-frame"><img class="reader-page" alt=""></div>
+  </section>
   <section id="section-1"><h2>Project Brief</h2></section>
   <section id="section-2"><h2>Project Description</h2></section>
   <section id="section-3"><h2>Computational Methods</h2></section>
@@ -70,6 +131,76 @@ function selectSection() {
 }
 addEventListener('hashchange', selectSection);
 selectSection();
+
+const posterPages = [
+  [null, 'Poster'],
+  ['velum-1.png', 'Designer'],
+  ['velum-2.png', 'Adapted'],
+  ['velum-3.png', 'Radius/Halo'],
+  ['velum-4.png', 'Index']
+];
+const zinePages = Array.from({length: 8}, (_, index) => [
+  `zine-${index + 1}.jpg`, `Zine, page ${index + 1}`
+]);
+
+function setupReader(id, pages) {
+  const reader = document.getElementById(id);
+  const overlay = reader.querySelector('.vellum');
+  const image = overlay || reader.querySelector('.reader-page');
+  const animate = matchMedia('(prefers-reduced-motion: no-preference)');
+  const output = reader.querySelector('output');
+  const previous = reader.querySelector('.reader-prev');
+  const next = reader.querySelector('.reader-next');
+  let index = 0;
+
+  function render() {
+    const [file, label] = pages[index];
+    image.classList.remove('turn-back');
+    if (file) {
+      image.src = `img/process/${file}`;
+      image.alt = label;
+      image.hidden = false;
+    } else if (!image.hidden && animate.matches) {
+      image.classList.remove('turn-page');
+      image.classList.add('turn-back');
+    } else {
+      image.hidden = true;
+    }
+    output.value = id === 'poster'
+      ? `${label} · ${index + 1} / ${pages.length}`
+      : `${index + 1} / ${pages.length}`;
+    previous.setAttribute('aria-disabled', String(index === 0));
+    next.setAttribute('aria-disabled', String(index === pages.length - 1));
+  }
+
+  function turn(direction) {
+    const target = index + direction;
+    if (target < 0 || target >= pages.length) return;
+    index = target;
+    render();
+  }
+
+  image.addEventListener('load', () => {
+    if (!pages[index][0]) return;
+    image.classList.remove('turn-page');
+    void image.offsetWidth;
+    image.classList.add('turn-page');
+  });
+  image.addEventListener('animationend', () => {
+    if (!pages[index][0]) image.hidden = true;
+  });
+  previous.addEventListener('click', () => turn(-1));
+  next.addEventListener('click', () => turn(1));
+  reader.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    turn(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  render();
+}
+
+setupReader('poster', posterPages);
+setupReader('zine', zinePages);
 </script>
 </body>
 </html>
