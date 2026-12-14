@@ -81,11 +81,6 @@ h2{font-size:clamp(26px,4vw,42px);font-weight:900}
 }
 
 #zine .reader-frame{display:grid;place-items:center;container-type:size}
-.zine-spread{display:flex;justify-content:center;width:min(100%,154.545cqh);height:min(100cqh,64.706cqw)}
-.zine-spread.single{width:min(100%,77.273cqh);height:min(100cqh,129.412cqw)}
-.zine-spread .reader-page{width:50%}
-.zine-spread.single .reader-page{width:100%}
-.zine-spread .reader-page:first-child{transform-origin:right center}
 
 .poster-stack .vellum{transform-origin:top left;backface-visibility:visible}
 .poster-stack .flip-sheet{
@@ -138,6 +133,57 @@ main>section>h2{
   from{transform:perspective(1400px) rotateY(-170deg) rotateZ(-4deg);opacity:.38}
   to{transform:none;opacity:.64}
 }
+
+#zine{position:relative;--turn-time:.6s}
+.zine-stage{flex:1;min-height:0;position:relative;display:grid;place-items:center;container-type:size;touch-action:pan-y}
+.zine-camera{
+  width:min(78cqw,139cqh);
+  aspect-ratio:17/11;
+  display:grid;place-items:center;
+  transform:translateX(0);
+  transition:transform var(--turn-time) ease-in-out;
+}
+.zine-camera[data-view="cover"]{transform:translateX(-25%)}
+.zine-camera[data-view="back"]{transform:translateX(25%)}
+.zine-book{position:relative;width:100%;height:100%;perspective:1600px;transform-style:preserve-3d}
+.zine-leaf,.zine-face{
+  position:absolute;display:block;width:50%;height:100%;inset-block-start:0;object-fit:contain;
+  box-shadow:0 2px 5px #1F355029,0 0 0 1px #1F35501a;
+}
+.zine-leaf[hidden],.zine-turn[hidden]{display:none}
+.zine-left{left:0}
+.zine-right{left:50%}
+.zine-turn{
+  position:absolute;left:50%;top:0;width:50%;height:100%;
+  transform-origin:left center;transform-style:preserve-3d;
+  transform:rotateY(0);transition:transform var(--turn-time) ease-in-out;
+}
+.zine-turn.flipped{transform:rotateY(-180deg)}
+.zine-face{width:100%;left:0;backface-visibility:hidden}
+.zine-back{transform:rotateY(180deg)}
+.zine-open{position:absolute;inset:0;background:transparent;border:0;cursor:pointer}
+.zine-arrow{
+  width:46px;height:46px;border:1px solid #5F7FA6;border-radius:50%;
+  position:absolute;bottom:0;background:#F5F2EA;color:#1F3550;
+  display:grid;place-items:center;cursor:pointer;
+}
+.zine-arrow::after{
+  content:"";width:9px;height:9px;border-top:2px solid;border-right:2px solid;
+  transform:rotate(45deg);
+}
+.zine-previous{left:0}
+.zine-previous::after{transform:rotate(-135deg)}
+.zine-next{right:0}
+.zine-arrow:disabled{opacity:.3;cursor:default}
+#zine>h2{margin-right:58px;min-height:46px;display:grid;align-items:center}
+@media(max-width:1000px) and (max-height:520px) and (orientation:landscape){
+  main:has(#zine:not([hidden])) .sections a:nth-child(n+3){display:none}
+  .zine-camera{width:min(87cqw,148cqh)}
+  .zine-arrow{width:48px;height:48px}
+  #zine>h2{position:absolute;right:58px;bottom:0;margin:0}
+  #zine .zine-stage{padding-block:0 4px}
+}
+@media(prefers-reduced-motion:reduce){#zine{--turn-time:0s}}
 </style>
 </head>
 <body>
@@ -177,17 +223,21 @@ main>section>h2{
   </section>
   <section id="zine" class="reader" aria-label="Zine" hidden>
     <h2>Zine</h2>
-    <div class="reader-controls">
-      <button type="button" class="reader-prev" aria-disabled="true">Previous</button>
-      <output></output>
-      <button type="button" class="reader-next" aria-disabled="false">Next</button>
-    </div>
-    <div class="reader-frame">
-      <div class="zine-spread single">
-        <img class="reader-page" alt="">
-        <img class="reader-page" alt="" hidden>
+    <div class="zine-stage" tabindex="0" aria-label="Zine">
+      <div class="zine-camera" data-view="cover">
+        <div class="zine-book">
+          <img class="zine-leaf zine-left" alt="" hidden>
+          <img class="zine-leaf zine-right" alt="" hidden>
+          <div class="zine-turn" hidden>
+            <img class="zine-face zine-front" alt="">
+            <img class="zine-face zine-back" alt="">
+          </div>
+          <button class="zine-open" type="button" aria-label="Turn page"></button>
+        </div>
       </div>
     </div>
+    <button class="zine-arrow zine-previous" type="button" aria-label="Previous page" disabled></button>
+    <button class="zine-arrow zine-next" type="button" aria-label="Next page"></button>
   </section>
   <section id="section-1">
     <h2>Project Brief</h2>
@@ -231,12 +281,6 @@ const posterPages = [
   ['velum-4.png', 'Index'],
   [null, 'All layers']
 ];
-const zineSpreads = [[1], [2, 3], [4, 5], [6, 7], [8]];
-const zinePages = zineSpreads.map(pages => [
-  `zine-${pages[0]}.jpg`,
-  `Zine, page ${pages[0]}`
-]);
-
 function setupReader(id, pages) {
   const reader = document.getElementById(id);
   const overlay = reader.querySelector('.vellum');
@@ -253,8 +297,6 @@ function setupReader(id, pages) {
   }) : [];
   const image = overlay || reader.querySelector('.reader-page');
   const animate = matchMedia('(prefers-reduced-motion: no-preference)');
-  const spread = reader.querySelector('.zine-spread');
-  const facingPage = spread?.querySelector('img:last-child');
   const output = reader.querySelector('output');
   const previous = reader.querySelector('.reader-prev');
   const next = reader.querySelector('.reader-next');
@@ -288,18 +330,7 @@ function setupReader(id, pages) {
     } else {
       image.hidden = true;
     }
-    if (spread) {
-      const [first, second] = zineSpreads[index];
-      spread.classList.toggle('single', !second);
-      facingPage.hidden = !second;
-      if (second) {
-        facingPage.src = `img/process/zine-${second}.jpg`;
-        facingPage.alt = `Zine, page ${second}`;
-      }
-      output.value = `${second ? `${first}–${second}` : first} / 8`;
-    } else {
-      output.value = `${label} · ${index + 1} / ${pages.length}`;
-    }
+    output.value = `${label} · ${index + 1} / ${pages.length}`;
     previous.setAttribute('aria-disabled', String(index === 0));
     next.setAttribute('aria-disabled', String(index === pages.length - 1));
     if (flipSheet) flipSheet.setAttribute('aria-disabled', next.getAttribute('aria-disabled'));
@@ -347,7 +378,108 @@ function setupReader(id, pages) {
 }
 
 setupReader('poster', posterPages);
-setupReader('zine', zinePages);
+function setupZine() {
+  const reader = document.querySelector('#zine');
+  const stage = reader.querySelector('.zine-stage');
+  const camera = reader.querySelector('.zine-camera');
+  const leaf = reader.querySelector('.zine-turn');
+  const left = reader.querySelector('.zine-left');
+  const right = reader.querySelector('.zine-right');
+  const front = reader.querySelector('.zine-front');
+  const back = reader.querySelector('.zine-back');
+  const previous = reader.querySelector('.zine-previous');
+  const next = reader.querySelector('.zine-next');
+  const open = reader.querySelector('.zine-open');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const spreads = [[null, 1], [2, 3], [4, 5], [6, 7], [8, null]];
+  const images = Array.from({length: 8}, (_, index) => {
+    const image = new Image();
+    image.src = `img/process/zine-${index + 1}.jpg`;
+    return image;
+  });
+  let page = 0;
+  let turning = false;
+  let swipeStart = null;
+
+  function show(image, number) {
+    image.hidden = number === null;
+    if (number === null) return;
+    image.src = images[number - 1].src;
+    image.alt = `Zine, page ${number}`;
+  }
+
+  function frame(index) {
+    camera.dataset.view = index === 0 ? 'cover' : index === spreads.length - 1 ? 'back' : 'spread';
+  }
+
+  function settle(index) {
+    page = index;
+    show(left, spreads[index][0]);
+    show(right, spreads[index][1]);
+    frame(index);
+    leaf.hidden = true;
+    previous.disabled = index === 0;
+    next.disabled = index === spreads.length - 1;
+    open.disabled = next.disabled;
+    turning = false;
+  }
+
+  async function turn(direction) {
+    const target = page + direction;
+    if (turning || target < 0 || target >= spreads.length) return;
+    if (reduced.matches) {
+      settle(target);
+      return;
+    }
+
+    turning = true;
+    const forward = direction > 0;
+    const earlier = spreads[forward ? page : target];
+    const later = spreads[forward ? target : page];
+    const animated = [earlier[1], later[0]];
+    await Promise.allSettled(animated.map(number => images[number - 1].decode()));
+    show(left, earlier[0]);
+    show(right, later[1]);
+    show(front, animated[0]);
+    show(back, animated[1]);
+    leaf.style.transition = 'none';
+    leaf.classList.toggle('flipped', !forward);
+    leaf.hidden = false;
+    void leaf.offsetWidth;
+    leaf.style.removeProperty('transition');
+    frame(target);
+    leaf.classList.toggle('flipped', forward);
+    const motion = leaf.getAnimations()[0];
+    if (motion) await motion.finished.catch(() => {});
+    settle(target);
+  }
+
+  open.addEventListener('click', () => turn(1));
+  previous.addEventListener('click', () => turn(-1));
+  next.addEventListener('click', () => turn(1));
+  document.addEventListener('keydown', event => {
+    if (reader.hidden || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    turn(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  stage.addEventListener('touchstart', event => {
+    swipeStart = [event.touches[0].clientX, event.touches[0].clientY];
+  }, {passive: true});
+  stage.addEventListener('touchend', event => {
+    if (!swipeStart) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - swipeStart[0];
+    const dy = touch.clientY - swipeStart[1];
+    swipeStart = null;
+    if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy)) return;
+    event.preventDefault();
+    turn(dx < 0 ? 1 : -1);
+  }, {passive: false});
+  stage.addEventListener('touchcancel', () => { swipeStart = null; });
+  settle(0);
+}
+setupZine();
 </script>
 </body>
 </html>
