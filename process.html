@@ -117,19 +117,22 @@ main>section>h2{
 
 #poster .reader-frame{container-name:poster}
 .poster-layout{
-  --legend-width:clamp(92px,14cqw,158px);
+  --legend-width:clamp(106px,15cqw,168px);
   --legend-gap:clamp(7px,2cqw,24px);
-  width:min(100%,calc(66.667cqh + var(--legend-width) + var(--legend-gap)));
+  width:min(calc(100% - 8px),calc(66.667cqh + var(--legend-width) + var(--legend-gap)));
   display:grid;grid-template-columns:minmax(0,1fr) var(--legend-width);
   gap:var(--legend-gap);align-items:center;
 }
 .poster-layout .poster-stack{width:100%}
 .poster-stack .vellum,.poster-stack .vellum-underlay{opacity:.64}
-.vellum-legend{display:grid;gap:6px}
-.vellum-legend img{display:block;width:100%;height:auto}
-.vellum-legend.all img{max-height:21cqh;object-fit:contain;object-position:left center}
-@container poster (max-height:450px){
-  .vellum-legend.all{grid-template-columns:1fr 1fr;gap:4px}
+.vellum-legend{display:grid;gap:6px;min-width:0;width:100%}
+.vellum-legend img{
+  display:block;width:100%;min-width:0;max-height:22cqh;
+  object-fit:contain;object-position:left center;
+}
+.vellum-legend img[aria-hidden="true"]{visibility:hidden}
+@container poster (max-height:340px){
+  .vellum-legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
 }
 @keyframes vellum-swing{
   from{transform:perspective(1400px) rotateY(-170deg) rotateZ(-4deg);opacity:.38}
@@ -240,6 +243,14 @@ function setupReader(id, pages) {
   const flipSheet = reader.querySelector('.flip-sheet');
   const stack = reader.querySelector('.vellum-stack');
   const legend = reader.querySelector('.vellum-legend');
+  const legendKeys = legend ? pages.slice(1,-1).map(([,label], offset) => {
+    const key = new Image();
+    key.src = `img/process/velum-legend-${offset + 1}.png`;
+    key.alt = `${label} legend`;
+    key.setAttribute('aria-hidden', 'true');
+    legend.append(key);
+    return key;
+  }) : [];
   const image = overlay || reader.querySelector('.reader-page');
   const animate = matchMedia('(prefers-reduced-motion: no-preference)');
   const spread = reader.querySelector('.zine-spread');
@@ -261,14 +272,9 @@ function setupReader(id, pages) {
       return sheet;
     }));
 
-    legend.classList.toggle('all', all);
-    const keys = all ? [1, 2, 3, 4] : index === 0 ? [] : [index];
-    legend.replaceChildren(...keys.map(number => {
-      const key = new Image();
-      key.src = `img/process/velum-legend-${number}.png`;
-      key.alt = `${pages[number][1]} legend`;
-      return key;
-    }));
+    legendKeys.forEach((key, offset) => {
+      key.setAttribute('aria-hidden', String(!all && offset >= index));
+    });
   }
 
   function render() {
