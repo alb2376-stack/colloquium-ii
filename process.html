@@ -17,18 +17,17 @@
 @media(max-width:1150px),(max-height:520px){.modes{font-size:11px;gap:12px}}
 
 body{margin:0;height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:#F5F2EA;color:#1F3550;font:600 16px var(--head)}
-header{padding:10px 28px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 28px}
+.project-name{margin:0;white-space:nowrap;color:#8A93A3;font:600 11px var(--head)}
 main{width:min(90%,1050px);margin:0 auto;padding-bottom:12px;min-height:0;flex:1;display:flex;flex-direction:column}
-h1{font-weight:900;font-size:clamp(28px,5vw,64px);margin:0 0 .15em}
 
-body:has(.reader:not([hidden])) main>h1{display:none}
 .sections{display:flex;flex-wrap:wrap;gap:8px 18px;padding-bottom:20px;border-bottom:1px dotted #5F7FA6}
 .sections a{display:flex;gap:6px;align-items:baseline;color:#1F3550;text-decoration:none;padding:10px 0 6px;border-bottom:3px solid transparent}
 .sections span{font:inherit;color:#7E3A55}
 .sections a[aria-current],.sections a:hover{border-color:#C46682}
 h2{font-size:clamp(26px,4vw,42px);font-weight:900}
 @media(max-width:600px){.sections{font-size:14px;gap:4px 13px}}
-@media(max-width:1000px),(max-height:520px){header{padding:9px 42px}}
+@media(max-width:1000px),(max-height:520px){header{padding:9px 14px 9px 42px}.project-name{font-size:10px}}
 
 .reader:not([hidden]){display:flex;flex:1;flex-direction:column;min-height:0;margin-top:8px}
 .reader-controls{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}
@@ -77,7 +76,6 @@ h2{font-size:clamp(26px,4vw,42px);font-weight:900}
 .workflow svg{position:absolute;inset:0;display:block;width:100%;height:100%!important;overflow:hidden!important}
 .atlas-link{color:#1F3550;font:700 18px var(--head);text-decoration-color:#C46682;text-underline-offset:.25em}
 @media(max-height:520px){
-  main>h1{display:none}
   h2{margin:.3em 0;font-size:24px}
   .brief{font-size:14px;line-height:1.3}
 }
@@ -140,9 +138,8 @@ main>section>h2{
 </style>
 </head>
 <body>
-<header><nav class="modes"><a href="./">Presentation Mode</a><a aria-current="page" href="process.html">Process</a></nav></header>
+<header><nav class="modes"><a href="./">Presentation Mode</a><a aria-current="page" href="process.html">Process</a></nav><h1 class="project-name">Atlas of Lingering</h1></header>
 <main>
-  <h1>Atlas of Lingering</h1>
   <nav class="sections">
     <a href="#poster" aria-current="location">Poster</a>
     <a href="#zine">Zine</a>
