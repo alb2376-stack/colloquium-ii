@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process · Atlas of Lingering</title>
+<style>
+@font-face{font-family:"Hanken Grotesk";font-weight:600;src:url(fonts/hanken-grotesk-latin-600-normal.woff2)}
+
+.modes{display:flex;gap:18px;align-items:center;pointer-events:auto;font:600 14px "Hanken Grotesk",sans-serif;white-space:nowrap}
+.modes a{color:#1F3550;text-decoration:none;padding:9px 0 5px;border-bottom:3px solid transparent}
+.modes a[aria-current],.modes a:hover{border-color:#C46682}
+@media(max-width:1150px),(max-height:520px){.modes{font-size:12px;gap:12px}}
+
+body{margin:0;background:#F5F2EA;color:#1F3550;font:600 16px "Hanken Grotesk",sans-serif}
+header{padding:10px 28px}
+main{width:min(90%,1050px);margin:5vh auto 10vh}
+h1{font-size:clamp(38px,7vw,90px);letter-spacing:-.055em;margin:0 0 .65em}
+ol{list-style:none;padding:0;counter-reset:item}
+li{display:grid;grid-template-columns:clamp(42px,6vw,80px) 1fr;border-top:1px solid #5F7FA6;padding:16px 0;counter-increment:item}
+li:before{content:counter(item) ".";color:#7E3A55;padding-top:4px}
+h2{margin:0;font-size:clamp(19px,2.4vw,30px);letter-spacing:-.025em}
+h2 a{color:#7E3A55;text-underline-offset:5px}
+@media(max-width:600px){header{padding:6px 5%}}
+</style>
+</head>
+<body>
+<header><nav class="modes"><a href="./">Presentation Mode</a><a aria-current="page" href="process.html">Process</a></nav></header>
+<main>
+  <h1>Atlas of Lingering</h1>
+  <ol>
+    <li><section><h2>Project Brief</h2></section></li>
+    <li><section><h2>Project Description</h2></section></li>
+    <li><section><h2>Computational Methods</h2></section></li>
+    <li><section><h2>Design Methods</h2></section></li>
+    <li><section><h2>System Diagram</h2></section></li>
+    <li><section><h2>Precedents</h2></section></li>
+    <li><section><h2>Sequence of Steps (Storyboard)</h2></section></li>
+    <li><section><h2>Proof of Concept</h2></section></li>
+    <li><section><h2>Data</h2></section></li>
+    <li><section><h2>Materials/Sensors</h2></section></li>
+    <li><section><h2>Research/Bibliography</h2></section></li>
+    <li><section><h2><a href="./">Final Review Slide Deck ↗</a></h2></section></li>
+  </ol>
+</main>
+</body>
+</html>

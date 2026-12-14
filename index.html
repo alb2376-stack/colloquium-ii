@@ -790,11 +790,21 @@ html,body{background-color:#F5F2EA!important;background-image:linear-gradient(rg
 @media (max-width:1000px),(max-height:520px){body.oncover footer.chrome{opacity:1!important}body.oncover #prev{visibility:hidden}}
 #rot{display:none}
 @media (max-width:700px) and (orientation:portrait){#rot{display:block;position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:60;background:#1F3550;color:#F5F2EA;font:700 14px/1 var(--body);padding:9px 16px;border-radius:999px;white-space:nowrap;pointer-events:none}}
+
+.modes{display:flex;gap:18px;align-items:center;pointer-events:auto;font:600 14px "Hanken Grotesk",sans-serif;white-space:nowrap}
+.modes a{color:#1F3550;text-decoration:none;padding:9px 0 5px;border-bottom:3px solid transparent}
+.modes a[aria-current],.modes a:hover{border-color:#C46682}
+@media(max-width:1150px),(max-height:520px){.modes{font-size:12px;gap:12px}}
+
+body.oncover header.chrome .hd{opacity:1}
+body.oncover .hd>:not(.modes){visibility:hidden}
+header.chrome .hd .modes{margin-bottom:-6px}
+@media(max-width:1150px){header.chrome .hd .hr{display:none}}
 </style>
 </head>
 <body>
 <header class="chrome top">
-  <div class="hd"><span class="hl">Atlas of Lingering</span><nav class="prog" id="prog"></nav><span class="hr">Colloquium II · December 10, 2026</span></div>
+  <div class="hd"><nav class="modes"><a aria-current="page" href="./">Presentation Mode</a><a href="process.html">Process</a></nav><nav class="prog" id="prog"></nav><span class="hr">Colloquium II · December 10, 2026</span></div>
   <div class="rail" data-n="20" id="toprail"></div>
   <div class="hexrail" id="hexrail" aria-hidden="true"></div>
 </header>
